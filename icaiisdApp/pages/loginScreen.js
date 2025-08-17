@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import {  View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import axios from 'axios';
+
+
+
+
+
 const LoginScreen = () => {
   const [id, setId] = useState('');
   const [password, setPassword] = useState('');
@@ -13,6 +19,26 @@ const LoginScreen = () => {
 
   };
 
+
+  const fetchUsers = async (userId) => {
+  try {
+    const res = await axios.get(`http://192.168.142.97:3000/userId/${userId}`);
+    console.log(res.data);
+    const storedData = res.data[0];
+    const storedPassword = storedData.userPassword;
+    const storedUsername = storedData.userName;
+    // const storedUserid = storedData.userPassword;
+    if(password == storedPassword) {
+      alert("Success!");
+      navigation.replace("main", {userNameStored : storedUsername}) 
+    }
+    else{
+      alert("Wrong Password!")
+    }
+  } catch (err) {
+    alert("No Such User");
+  }
+};
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
@@ -41,7 +67,8 @@ const LoginScreen = () => {
           secureTextEntry
         />
     
-        <TouchableOpacity style={styles.button} onPress={() => navigation.replace("main", {userId : id})}>
+        <TouchableOpacity style={styles.button} onPress={() => fetchUsers(id)}>
+          {/* navigation.replace("main", {userId : id}) */}
           <Text style={styles.buttonText}>Login</Text>
         </TouchableOpacity>
 

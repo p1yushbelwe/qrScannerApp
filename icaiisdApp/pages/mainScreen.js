@@ -32,7 +32,7 @@ export default function MainPage({route}) {
 
 
   const navigation = useNavigation();
-  const userId = route.params?.userId;
+  const userNameStored = route.params?.userNameStored;
   const newData = route.params?.newData;
 
   return (
@@ -40,7 +40,7 @@ export default function MainPage({route}) {
       
       <View style={styles.navbar}>
         <Text style={styles.navTitle}>ICAIISD2025</Text>
-        <Text style={styles.navUser}>{userId}</Text>
+        <Text style={styles.navUser}>{userNameStored}</Text>
       </View>
 
       {/* Buttons row */}
