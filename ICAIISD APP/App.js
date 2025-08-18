@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import loginScreen from './pages/loginScreen';
 import mainScreen from './pages/mainScreen';
 import qrScanner from './pages/qrScanner';
+import preLoader from './pages/preLoader';
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
         <Stack.Screen name="login" component={loginScreen} />
         <Stack.Screen name="main" component={mainScreen} />
         <Stack.Screen name="qrScanner" component={qrScanner} />
+        <Stack.Screen name="preLoader" component={preLoader} />
       </Stack.Navigator>
     </NavigationContainer>
   );

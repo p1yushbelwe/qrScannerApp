@@ -22,9 +22,9 @@ const LoginScreen = () => {
 
   const fetchUsers = async (userId) => {
   try {
-    const res = await axios.get(`http://192.168.142.97:3000/userId/${userId}`);
+    const res = await axios.get(`http://192.168.0.100:3000/userId/${userId}`);
     console.log(res.data);
-    const storedData = res.data[0];
+    const storedData = res.data;
     const storedPassword = storedData.userPassword;
     const storedUsername = storedData.userName;
     // const storedUserid = storedData.userPassword;
@@ -36,7 +36,7 @@ const LoginScreen = () => {
       alert("Wrong Password!")
     }
   } catch (err) {
-    alert("No Such User");
+    alert(err);
   }
 };
   return (
