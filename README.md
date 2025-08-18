@@ -28,12 +28,12 @@ npm install -g expo-cli
 
 Once Expo is installed Git clone this repo it to your system, type
 ```bash
-git clone git@github.com:Prachi0629/IICgroupProject.git
+git clone git@github.com:Prachi0629/ICAIISD.git
 ```
 
-Change directory to **ICAIISDApp**
+Change directory to **ICAIISD APP**
 ```bash
-cd icaiisdApp
+cd 'ICAIISD APP'
 ```
 **Here we have get inside our app directory**
 
