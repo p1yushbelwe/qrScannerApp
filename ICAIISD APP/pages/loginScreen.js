@@ -1,44 +1,56 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+
+// Simple react element for UI 
 import {  View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from 'react-native';
+
+// Safe Are View 
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+// Navigation to transfer through pages
 import { useNavigation } from '@react-navigation/native';
+
+// axios module to fetch APIs
 import axios from 'axios';
 
 
-
-
-
 const LoginScreen = () => {
+
   const [id, setId] = useState('');
   const [password, setPassword] = useState('');
+
+// Navigator Declaration 
   const navigation = useNavigation();
-  let unId;
-  const handleLogin = () => {
-    // handle login logic
-    console.log('ID:', id, 'Password:', password);
 
-  };
-
-
-  const fetchUsers = async (userId) => {
+//  Main Function For Authentication With Database 
+const fetchUsers = async (userId) => {
   try {
-    const res = await axios.get(`http://192.168.0.100:3000/userId/${userId}`);
-    console.log(res.data);
+ 
+  // Connect to API: Change to LocalHost Per Need
+    const res = await axios.get(`http://10.76.203.222:3000/userId/${userId}`);
+
+    // Data Debugger:
+    // console.log(res.data);  
+
+  // Data User Entered and will be checked with Database 
     const storedData = res.data;
     const storedPassword = storedData.userPassword;
     const storedUsername = storedData.userName;
-    // const storedUserid = storedData.userPassword;
+ 
+    // Main Authetication Conditionals
     if(password == storedPassword) {
       alert("Success!");
-      navigation.replace("main", {userNameStored : storedUsername}) 
+      navigation.replace("mainScreen", {userNameStored : storedUsername}) 
     }
     else{
       alert("Wrong Password!")
     }
+
   } catch (err) {
     alert(err);
   }
 };
+
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
@@ -78,17 +90,12 @@ const LoginScreen = () => {
           Login Carefully.
         </Text>
       </View>
-
-      {/* Footer Logo */}
-      {/* <Image
-        source={require('./path_to_your_image.png')} // replace with your logo file
-        style={styles.logo}
-        resizeMode="contain"
-      /> */}
     </SafeAreaView>
   );
 };
 
+
+// CSS for UI Styling
 const styles = StyleSheet.create({
   container: {
     flex: 1,

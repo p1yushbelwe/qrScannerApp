@@ -1,40 +1,77 @@
-import React from 'react';
-import { Button,View, Text, TouchableOpacity, StyleSheet, Image,  } from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
-import { Camera,CameraView, CameraType, useCameraPermissions } from 'expo-camera';
-import {useState, useEffect} from 'react';
+// UI imports 
+import { View, Text, TouchableOpacity, StyleSheet,  } from 'react-native';
 
-export default function MainPage({route}) {
+// Imported Safe Area View
+import {SafeAreaView} from 'react-native-safe-area-context';
+
+// Page Navigator import
+import { useNavigation } from '@react-navigation/native';
+
+// useEffect and useState import from react
+import {useEffect, useState} from 'react';
+
+// npm install axios, axios import for api fetching
+import axios from 'axios';
+
+
+export default function MainPage({route}) {  
+
+  // memberQrEmail to show Email, memberQrName to show Name, scannedStatus to show Status
+  const [memberQrEmail, setMemberQrEmail] = useState('');
+  const [memberQrName, setMemberQrName] = useState('');
+  const [memberQrScannedStatus, setMemberQrScannedStatus] = useState('');
+  const [scannedStatusChecked, setScannedStatusChecked] = useState('');
+
+  // Initialization of Page Navigator
+  const navigation = useNavigation();
+
+  // Getting Data From qrScanner Page using parameters 
+  const userNameStored = route.params?.userNameStored;
+  const newData = (route.params?.newData);
   
 
+// Function to Connect With API using Axios with Error Handling
+const fetchUsers = async (qrId) => {
+  try {
+
+    // Connect To Api
+    const res = await axios.get(`http:///10.76.203.222:3000/qrId/${qrId}`);
+    const storedQrData = res.data;
+    setMemberQrName(storedQrData.memberName);
+    setMemberQrEmail(storedQrData.memberEmail);
+    
+    // Entry Scanned Logic ->
+    if(storedQrData.scannedStatus === 0){
+      setScannedStatusChecked('read');
+    }
+    else{
+      setScannedStatusChecked('not read');
+    }
+    // console.log(res.data); // Debugger
+
+  } catch (err) {
+    alert("Cannot Connect to Api, Please Check You IP and Ports/NetWork Connection!")
+  }
+};
 
 
+// Authenticate And Communication
+if(newData == null){
+  // Do nothing Initially
+}
+else{
+  try {
+    // Fetch user if newData is passed from qrScanner Page, See Definition
+    useEffect(()=>{
+      fetchUsers(newData);
+    },[]);
+  } catch (error) {
+  alert("Cannot fetch ID");
+  }
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  const navigation = useNavigation();
-  const userNameStored = route.params?.userNameStored;
-  const newData = route.params?.newData;
-
+  
+// Body FrontEnd
   return (
     <SafeAreaView style={styles.container}>
       
@@ -43,53 +80,24 @@ export default function MainPage({route}) {
         <Text style={styles.navUser}>{userNameStored}</Text>
       </View>
 
-      {/* Buttons row */}
-      <View style={styles.buttonRow}>
-        <TouchableOpacity style={styles.smallButton}>
-          <Text style={styles.buttonText}>Attnd</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.smallButton}>
-          <Text style={styles.buttonText}>Morn</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.smallButton}>
-          <Text style={styles.buttonText}>After</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.smallButton}>
-          <Text style={styles.buttonText}>Even</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* Scan button */}
       <TouchableOpacity style={styles.scanButton}>
         <Text style={styles.scanButtonText} onPress = {() => navigation.navigate('qrScanner')}>Click to Scan</Text>
       </TouchableOpacity>
 
-      {/* <Button
-    onPress={() => navigation.navigate('qrScanner')}
-    title="Click to Scan"
-    style = {styles.scanButton}
-    ccessibilityLabel="Learn more about this purple button"
-  /> */}
 
-      {/* Status Box */}
       <View style={styles.statusBox}>
         <Text style={styles.statusTitle}>Status</Text>
-        <Text style={styles.statusText}>Name: {newData}</Text>
-        <Text style={styles.statusText}>Email:</Text>
-        <Text style={styles.statusLog}>Registered/Already Registered</Text>
+        <Text style={styles.statusText}>Name: {memberQrName}</Text>
+        <Text style={styles.statusText}>Email: {memberQrEmail}</Text>
+        <Text style={styles.statusLog}>{scannedStatusChecked}</Text>
       </View>
-
-      {/* Footer Logo */}
-      {/* <Image
-        source={require('./assets/logo.png')} // replace with your logo path
-        style={styles.logo}
-        resizeMode="contain"
-      /> */}
 
     </SafeAreaView>
   );
 }
 
+
+// CSS 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', alignItems: 'center' },
   
