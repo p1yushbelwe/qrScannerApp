@@ -52,6 +52,28 @@ Run **expo-doctor** to check if any errors or plugins missing
 npx expo-doctor
 ```
 
+## #Start API server
+
+Next step is to start express js server in order to connect to database.
+
+Go to the project directory
+
+```bash
+  cd databaseApi
+```
+
+Install dependencies
+
+```bash
+  npm install
+```
+
+Start the server
+
+```bash
+  node index.js
+```
+
 ## # Run Expo App
 
 Make sure you are in main app directory, then run this command 
