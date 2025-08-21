@@ -26,7 +26,7 @@ const fetchUsers = async (userId) => {
   try {
  
   // Connect to API: Change to LocalHost Per Need
-    const res = await axios.get(`http://10.76.203.222:3000/userId/${userId}`);
+    const res = await axios.get(`http://172.16.53.109:3000/userId/${userId}`);
 
     // Data Debugger:
     // console.log(res.data);  
@@ -38,7 +38,7 @@ const fetchUsers = async (userId) => {
  
     // Main Authetication Conditionals
     if(password == storedPassword) {
-      alert("Success!");
+      // alert("Success!");
       navigation.replace("mainScreen", {userNameStored : storedUsername}) 
     }
     else{
@@ -46,7 +46,7 @@ const fetchUsers = async (userId) => {
     }
 
   } catch (err) {
-    alert(err);
+    alert("Login Error!");
   }
 };
 

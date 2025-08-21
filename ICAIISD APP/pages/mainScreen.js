@@ -35,7 +35,12 @@ const fetchUsers = async (qrId) => {
   try {
 
     // Connect To Api
-    const res = await axios.get(`http:///10.76.203.222:3000/qrId/${qrId}`);
+    try {
+      await axios.get(`http:///172.16.53.109:3000/check`);
+    } catch (error) {
+      alert("Cannot Connect To Api")
+    }
+    const res = await axios.get(`http:///172.16.53.109:3000/qrId/${qrId}`);
     const storedQrData = res.data;
     setMemberQrName(storedQrData.memberName);
     setMemberQrEmail(storedQrData.memberEmail);
@@ -50,7 +55,10 @@ const fetchUsers = async (qrId) => {
     // console.log(res.data); // Debugger
 
   } catch (err) {
-    alert("Cannot Connect to Api, Please Check You IP and Ports/NetWork Connection!")
+    // alert("No Such User!");
+    setScannedStatusChecked('No Such User');
+    // console.log(err);
+    
   }
 };
 
