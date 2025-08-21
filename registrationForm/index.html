@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User And Member Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+
+  <div id="navbar">
+    <h2 id="navHeading">Registration Portal</h2>
+  </div>
+  <div id="mainForm">
+    <div id="formContainer">
+      <form id="attendanceForm" action="http://localhost:3000/post/postQrData" method="post">
+        <h2>Attendance Registration:</h2>
+        <!-- <h3>Unique QR ID</h3> -->
+        <input type="text" placeholder="Unique Qr Id" autocomplete="off" id="attendanceQrId" name="uniqueMainQrId"
+          required />
+        <br />
+        <!-- <h3>Full Name</h3> -->
+        <input type="text" placeholder="Member Name" autocomplete="off" id="attendanceUserName" name="memberName"
+          required />
+        <br />
+        <!-- <h3>Email</h3> -->
+        <input type="text" placeholder="Member Email" autocomplete="off" id="attendanceUserEmail" name="memberEmail"
+          required />
+        <br />
+        <button type="submit" id="registerAttnd">
+          Register
+        </button>
+      </form>
+
+
+      <form id="userForm" action="http://localhost:3000/post/postUserData" method="POST">
+        <h2>User Member Registration:</h2>
+        <!-- <h3>College ID</h3> -->
+        <input type="text" placeholder="Full Name" autocomplete="off" id="userFullName" name="userName" required />
+
+        <br />
+        <!-- <h3>Password</h3> -->
+        <input type="text" placeholder="Password" autocomplete="off" id="userPassword" name="userPassword" required />
+        <br />
+        <!-- <h3>Full Name</h3> -->
+        <input type="text" placeholder="College ID" autocomplete="off" id="userCollegeId" name="userId" required />
+        <br>
+
+        <button type="submit" id="registerMember">
+          Register
+        </button>
+      </form>
+    </div>
+
+    <br />
+
+
+  </div>
+
+
+
+</body>
+<script src="index.js"></script>
+
+</html>
