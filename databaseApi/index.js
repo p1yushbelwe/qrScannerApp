@@ -111,6 +111,15 @@ app.post('/post/postQrData', (req,res) => {
   });
 });
 
+// Route 6: See all data from attendaceinfo database
+app.get('/members', (req, res) => {
+  const query = 'SELECT * FROM attendanceinfo';
+  db.query(query, (err, results) => {
+    if (err) return res.status(500).json({ error: err });
+    res.json(results);
+  });
+});
+
 // Start server
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
