@@ -1,73 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>User And Member Registration</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-    rel="stylesheet">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New User Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
 </head>
 
 <body>
+    <nav class="navbar bg-light border border-black border-1">
+        <div class="container-fluid">
+            <h4 class="mx-1 my-1">Registration <Portal></Portal>
+            </h4>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col border mx-2 my-4">
+                <form action="https://expressappqrscannercloudhosted.onrender.com/post/postUserData" method="POST">
+                    <h3 class="text-center my-3">Login Database</h2>
+                        <br>
+                        <div class="form-group">
+                            <div class="d-flex justify-content-center my-4">
+
+                                <input type="text" class="form-control w-50" placeholder="Full Name" name="userName" required autocomplete="off">
+                            </div>
+                            <div class="d-flex justify-content-center my-4">
+                                <input type="text" class="form-control w-50" placeholder="Password" name="userPassword" required autocomplete="off">
+                            </div>
+                            <div class="d-flex justify-content-center my-4">
+                                <input type="text" class="form-control w-50" placeholder="College ID" name="userId" required autocomplete="off">
+                            </div>
+                            <div class="d-flex justify-content-center my-4">
+                                <button type="submit" class="btn btn-outline-success">Register</button>
+                            </div>
+                        </div>
+                        <br>
+                </form>
+            </div>
+            <div class="col border mx-2 my-4">
+                <form action="https://expressappqrscannercloudhosted.onrender.com/post/postQrData" method="post">
+                    <h3 class="text-center my-3">Attendance Database</h2>
+                        <br>
+                        <div class="form-group">
+
+                            <!-- <label for="formGroupExampleInput">Full Name</label> -->
+                            <!-- <p class="text-center">Label</p> -->
+                            <div class="d-flex justify-content-center my-4">
+                                <!-- <br> -->
+                                <input type="text" class="form-control w-50" placeholder="Unique QR ID" name="uniqueMainQrId" required autocomplete="off">
+                            </div>
+                            <div class="d-flex justify-content-center my-4">
+                                <!-- <label for="formGroupExampleInput">Password</label> -->
+                                <input type="text" class="form-control w-50" placeholder="Full Name" name="memberName" required autocomplete="off">
+
+                            </div>
+                            <div class="d-flex justify-content-center my-4">
+                                <!-- <label for="formGroupExampleInput">College ID</label> -->
+                                <input type="text" class="form-control w-50" placeholder="Email" name="memberEmail" required autocomplete="off">
+                            </div>
+                            <div class="d-flex justify-content-center my-4">
+
+                                <button type="submit" class="btn btn-outline-success">Register</button>
+                            </div>
+                        </div>
+                        <br>
+                </form>
+            </div>
+            <!-- <p>Hello</p> -->
+
+            <div class="d-flex justify-content-center my-4">
+                <button type="button" class="btn btn-outline-primary btn-lg"><a style="text-decoration: none;" href="./registeredList.html">Show Registered Users</a></button>
+            </div>
 
 
-  <div id="navbar">
-    <h2 id="navHeading">Registration Portal</h2>
-  </div>
-  <div id="mainForm">
-    <div id="formContainer">
-      <form id="attendanceForm" action="https://expressappqrscannercloudhosted.onrender.com/post/postQrData" method="post">
-        <h2>Attendance Registration:</h2>
-        <!-- <h3>Unique QR ID</h3> -->
-        <input type="text" placeholder="Unique Qr Id" autocomplete="off" id="attendanceQrId" name="uniqueMainQrId"
-          required />
-        <br />
-        <!-- <h3>Full Name</h3> -->
-        <input type="text" placeholder="Member Name" autocomplete="off" id="attendanceUserName" name="memberName"
-          required />
-        <br />
-        <!-- <h3>Email</h3> -->
-        <input type="text" placeholder="Member Email" autocomplete="off" id="attendanceUserEmail" name="memberEmail"
-          required />
-        <br />
-        <button type="submit" id="registerAttnd">
-          Register
-        </button>
-      </form>
+        </div>
 
-
-      <form id="userForm" action="https://expressappqrscannercloudhosted.onrender.com/post/postUserData" method="POST">
-        <h2>User Member Registration:</h2>
-        <!-- <h3>College ID</h3> -->
-        <input type="text" placeholder="Full Name" autocomplete="off" id="userFullName" name="userName" required />
-
-        <br />
-        <!-- <h3>Password</h3> -->
-        <input type="text" placeholder="Password" autocomplete="off" id="userPassword" name="userPassword" required />
-        <br />
-        <!-- <h3>Full Name</h3> -->
-        <input type="text" placeholder="College ID" autocomplete="off" id="userCollegeId" name="userId" required />
-        <br>
-
-        <button type="submit" id="registerMember">
-          Register
-        </button>
-      </form>
     </div>
-
-    <br />
-
-
-  </div>
+    <!-- <p>Hello</p> -->
 
 
 
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
 </body>
-<script src="index.js"></script>
 
 </html>
