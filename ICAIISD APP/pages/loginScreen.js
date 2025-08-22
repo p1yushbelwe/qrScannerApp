@@ -26,7 +26,7 @@ const fetchUsers = async (userId) => {
   try {
  
   // Connect to API: Change to LocalHost Per Need
-    const res = await axios.get(`http://172.16.53.109:3000/userId/${userId}`);
+    const res = await axios.get(`https://expressappqrscannercloudhosted.onrender.com/userId/${userId}`);
 
     // Data Debugger:
     // console.log(res.data);  

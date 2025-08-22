@@ -36,11 +36,11 @@ const fetchUsers = async (qrId) => {
 
     // Connect To Api
     try {
-      await axios.get(`http:///172.16.53.109:3000/check`);
+      await axios.get(`https://expressappqrscannercloudhosted.onrender.com/check`);
     } catch (error) {
       alert("Cannot Connect To Api")
     }
-    const res = await axios.get(`http:///172.16.53.109:3000/qrId/${qrId}`);
+    const res = await axios.get(`https://expressappqrscannercloudhosted.onrender.com/qrId/${qrId}`);
     const storedQrData = res.data;
     setMemberQrName(storedQrData.memberName);
     setMemberQrEmail(storedQrData.memberEmail);
