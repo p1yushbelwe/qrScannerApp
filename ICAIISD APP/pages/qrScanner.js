@@ -11,7 +11,7 @@ import { CameraView, Camera } from "expo-camera";
 import { useNavigation } from "@react-navigation/native";
 
 
-export default function App() {
+export default function App({ route }) {
 
   // Ask for camera permissions variables
   const [hasPermission, setHasPermission] = useState(null);
@@ -26,6 +26,9 @@ export default function App() {
   const [BarData, setBarData] = useState('');
 
 
+  const sendUser = route.params?.sendUser;
+  const sendUserMain = sendUser;
+
   // Function to get access to camera permissions
   useEffect(() => {
     const getCameraPermissions = async () => {
@@ -39,7 +42,7 @@ export default function App() {
   // Function called when qr scanning is done to navigate to main page with bardata 
   useEffect(() => {
     if (scanned && BarData) {
-      navigation.navigate('mainScreen', { newData: BarData });
+      navigation.navigate('mainScreen', { newData: BarData, sendUserMain: sendUserMain });
     }
   }, [scanned, BarData]);
 
@@ -65,7 +68,7 @@ export default function App() {
   return (
     <View style={styles.container}>
 
-    {/* Camera View Used With QrScanner */}
+      {/* Camera View Used With QrScanner */}
       <CameraView
         onBarcodeScanned={scanned ? undefined : handleBarcodeScanned}
         barcodeScannerSettings={{
@@ -73,8 +76,8 @@ export default function App() {
         }}
         style={StyleSheet.absoluteFillObject}
       />
-    
-    {/* Conditional Rendering after scan */}
+
+      {/* Conditional Rendering after scan */}
       {scanned && (
         <Button title="Done" onPress={() => setScanned(false)} />
       )}

@@ -1,20 +1,20 @@
 // UI imports 
-import { View, Text, TouchableOpacity, StyleSheet,  } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, } from 'react-native';
 
 // Imported Safe Area View
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 // Page Navigator import
 import { useNavigation } from '@react-navigation/native';
 
 // useEffect and useState import from react
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 
 // npm install axios, axios import for api fetching
 import axios from 'axios';
 
 
-export default function MainPage({route}) {  
+export default function MainPage({ route }) {
 
   // memberQrEmail to show Email, memberQrName to show Name, scannedStatus to show Status
   const [memberQrEmail, setMemberQrEmail] = useState('');
@@ -28,68 +28,70 @@ export default function MainPage({route}) {
   // Getting Data From qrScanner Page using parameters 
   const userNameStored = route.params?.userNameStored;
   const newData = (route.params?.newData);
-  
+  const sendUser = userNameStored;
+  var getUserMain = route.params?.sendUserMain;
 
-// Function to Connect With API using Axios with Error Handling
-const fetchUsers = async (qrId) => {
-  try {
 
-    // Connect To Api
+  // Function to Connect With API using Axios with Error Handling
+  const fetchUsers = async (qrId) => {
     try {
-      await axios.get(`https://expressappqrscannercloudhosted.onrender.com/check`);
+
+      // Connect To Api
+      try {
+        await axios.get(`https://expressappqrscannercloudhosted.onrender.com/check`);
+      } catch (error) {
+        alert("Cannot Connect To Api")
+      }
+      const res = await axios.get(`https://expressappqrscannercloudhosted.onrender.com/qrId/${qrId}`);
+      const storedQrData = res.data;
+      setMemberQrName(storedQrData.memberName);
+      setMemberQrEmail(storedQrData.memberEmail);
+
+      // Entry Scanned Logic ->
+      if (storedQrData.scannedStatus === 0) {
+        setScannedStatusChecked('read');
+      }
+      else {
+        setScannedStatusChecked('not read');
+      }
+      // console.log(res.data); // Debugger
+
+    } catch (err) {
+      // alert("No Such User!");
+      setScannedStatusChecked('No Such User');
+      // console.log(err);
+
+    }
+  };
+
+
+  // Authenticate And Communication
+  if (newData == null) {
+    // Do nothing Initially
+  }
+  else {
+    try {
+      // Fetch user if newData is passed from qrScanner Page, See Definition
+      useEffect(() => {
+        fetchUsers(newData);
+      }, []);
     } catch (error) {
-      alert("Cannot Connect To Api")
+      alert("Cannot fetch ID");
     }
-    const res = await axios.get(`https://expressappqrscannercloudhosted.onrender.com/qrId/${qrId}`);
-    const storedQrData = res.data;
-    setMemberQrName(storedQrData.memberName);
-    setMemberQrEmail(storedQrData.memberEmail);
-    
-    // Entry Scanned Logic ->
-    if(storedQrData.scannedStatus === 0){
-      setScannedStatusChecked('read');
-    }
-    else{
-      setScannedStatusChecked('not read');
-    }
-    // console.log(res.data); // Debugger
-
-  } catch (err) {
-    // alert("No Such User!");
-    setScannedStatusChecked('No Such User');
-    // console.log(err);
-    
   }
-};
 
 
-// Authenticate And Communication
-if(newData == null){
-  // Do nothing Initially
-}
-else{
-  try {
-    // Fetch user if newData is passed from qrScanner Page, See Definition
-    useEffect(()=>{
-      fetchUsers(newData);
-    },[]);
-  } catch (error) {
-  alert("Cannot fetch ID");
-  }
-}
-
-  
-// Body FrontEnd
+  // Body FrontEnd
   return (
     <SafeAreaView style={styles.container}>
-      
+
       <View style={styles.navbar}>
         <Text style={styles.navTitle}>ICAIISD2025</Text>
-        <Text style={styles.navUser}>{userNameStored}</Text>
+        <Text style={styles.navUser}>{userNameStored} {getUserMain}</Text>
       </View>
 
       <TouchableOpacity style={styles.scanButton}>
-        <Text style={styles.scanButtonText} onPress = {() => navigation.navigate('qrScanner')}>Click to Scan</Text>
+        <Text style={styles.scanButtonText} onPress={() => navigation.navigate('qrScanner', { sendUser: sendUser })}>Click to Scan</Text>
       </TouchableOpacity>
 
 
@@ -108,7 +110,7 @@ else{
 // CSS 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', alignItems: 'center' },
-  
+
   navbar: {
     width: '100%',
     flexDirection: 'row',
@@ -151,11 +153,11 @@ const styles = StyleSheet.create({
     padding: 15,
     // alignItems: 'center',
     borderRadius: 8,
-    height:"40%",
+    height: "40%",
   },
-  statusTitle: { fontWeight: 'bold', fontSize: 22, marginBottom: 10, textAlign:'center' },
+  statusTitle: { fontWeight: 'bold', fontSize: 22, marginBottom: 10, textAlign: 'center' },
   statusText: { fontSize: 20, marginVertical: 5 },
-  statusLog:{fontSize:25, marginVertical:50, textAlign:'center'},
+  statusLog: { fontSize: 25, marginVertical: 50, textAlign: 'center' },
 
   logo: {
     width: '80%',
