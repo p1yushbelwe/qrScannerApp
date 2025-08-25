@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   header: {
     width: '100%',
-    backgroundColor: '#D32F5B',
+    backgroundColor: '#3f51b5',
     paddingVertical: 15,
     alignItems: 'center',
   },
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
   },
   cardTitle: {
-    color: '#D32F5B',
+    color: 'black',
     fontSize: 18,
     fontWeight: 'bold',
     textAlign: 'center',
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   button: {
-    backgroundColor: '#D32F5B',
+    backgroundColor: '#3f51b5',
     marginTop: 20,
     paddingVertical: 10,
     borderRadius: 5,

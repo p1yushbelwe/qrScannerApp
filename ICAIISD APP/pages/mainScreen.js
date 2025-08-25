@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: '#C6285D',
+    backgroundColor: '#3f51b5',
     paddingVertical: 15,
     paddingHorizontal: 20,
   },
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   buttonText: { color: '#C6285D', fontWeight: 'bold' },
 
   scanButton: {
-    backgroundColor: '#C6285D',
+    backgroundColor: '#3f51b5',
     borderRadius: 8,
     paddingVertical: 12,
     paddingHorizontal: 25,
