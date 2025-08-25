@@ -28,8 +28,11 @@ export default function MainPage({ route }) {
   // Getting Data From qrScanner Page using parameters 
   const userNameStored = route.params?.userNameStored;
   const newData = (route.params?.newData);
-  const sendUser = userNameStored;
+  var sendUser = userNameStored;
   var getUserMain = route.params?.sendUserMain;
+  if(getUserMain != null){
+    sendUser = getUserMain;
+  }
 
 
   // Function to Connect With API using Axios with Error Handling
