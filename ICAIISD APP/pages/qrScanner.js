@@ -42,7 +42,7 @@ export default function App({ route }) {
   // Function called when qr scanning is done to navigate to main page with bardata 
   useEffect(() => {
     if (scanned && BarData) {
-      navigation.navigate('mainScreen', { newData: BarData, sendUserMain: sendUserMain });
+      navigation.replace('mainScreen', { newData: BarData, sendUserMain: sendUserMain });
     }
   }, [scanned, BarData]);
 

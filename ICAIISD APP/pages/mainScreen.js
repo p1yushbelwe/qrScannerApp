@@ -91,7 +91,7 @@ export default function MainPage({ route }) {
       </View>
 
       <TouchableOpacity style={styles.scanButton}>
-        <Text style={styles.scanButtonText} onPress={() => navigation.navigate('qrScanner', { sendUser: sendUser })}>Click to Scan</Text>
+        <Text style={styles.scanButtonText} onPress={() => navigation.replace('qrScanner', { sendUser: sendUser })}>Click to Scan</Text>
       </TouchableOpacity>
 
 
