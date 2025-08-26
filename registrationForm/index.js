@@ -32,5 +32,5 @@ const showValues = () => {
 };
 
 // Button click handlers
-registerAttndButton.addEventListener('click', showValues);
-memberRegisterButton.addEventListener('click', showValues);
+// registerAttndButton.addEventListener('click', showValues);
+// memberRegisterButton.addEventListener('click', showValues);
