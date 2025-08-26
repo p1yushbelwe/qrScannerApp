@@ -127,5 +127,7 @@ Note that this command is for **.apk** build not the common **.aab** which is us
 
 Once the build is finished download it and install in android device and enjoy.
 
+>> Prototype 1: Complete
+
 > Happy Hacking!
 
