@@ -120,6 +120,37 @@ app.get('/members', (req, res) => {
   });
 });
 
+// Route 7: /user/delete/:deleteId
+app.delete('/user/delete/:deleteId', (req, res) => {
+  const { deleteId } = req.params;
+  const deleteUserQuery = 'DELETE FROM login WHERE userId = ?';
+  db.query(deleteUserQuery, [deleteId], (err, result) => {
+    if (err) {
+      return res.status(500).json({ error: 'Failed to delete user' });
+    }
+    if (result.affectedRows == 0) {
+      return res.status(404).json({ error: 'No such user in database' })
+    }
+    res.status(200).json('User succesfully deleted');
+  })
+});
+
+// Route 8: /member/delete/:memberId
+app.delete('/member/delete/:memberId', (req, res) => {
+  const { memberId } = req.params;
+  const deleteMemberQuery = 'DELETE FROM attendanceinfo WHERE uniqueMainQrId = ?'
+  db.query(deleteMemberQuery, [memberId], (err, result) => {
+    if (err) {
+      return res.status(500).json({ error: 'Failed To Delete member' })
+    }
+    if (result.affectedRows == 0) {
+      return res.status(404).json({ error: 'No such member in database' });
+    }
+    res.status(200).json('Member successfully deleted');
+  })
+
+});
+
 // Start server
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
