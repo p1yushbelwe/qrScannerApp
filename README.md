@@ -1,5 +1,5 @@
-# ICAIISD Project
-This is a React Native/Expo app developed for the International Conference ICAIISD 2025. This app provides authentication of attendees and meals throught QRcode scanning and database.
+# qrScannerAPP Project
+This is a React Native/Expo app developed to scan qr and store data in databases. This app provides authentication of meals throught QRcode scanning and database.
 
 ## # Installation
 Follow the steps to set up expo and other things on your system considering you use windows.
@@ -28,12 +28,12 @@ npm install -g expo-cli
 
 Once Expo is installed Git clone this repo it to your system, type
 ```bash
-git clone git@github.com:Prachi0629/ICAIISD.git
+git clone git@github.com:p1yushbelwe/qrScannerApp.git
 ```
 
-Change directory to **ICAIISD APP**
+Change directory to **qrScanner APP**
 ```bash
-cd 'ICAIISD APP'
+cd 'qrScannerApp'
 ```
 **Here we have get inside our app directory**
 

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "icaiisdApp",
-    "slug": "icaiisdApp",
+    "name": "qrScannerApp",
+    "slug": "qrScannerApp",
     "version": "1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -21,7 +21,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.icaiisd25.app"
+      "package": "com.qrScannerApp.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -89,7 +89,7 @@ export default function MainPage({ route }) {
     <SafeAreaView style={styles.container}>
 
       <View style={styles.navbar}>
-        <Text style={styles.navTitle}>ICAIISD2025</Text>
+        <Text style={styles.navTitle}>qrScanner</Text>
         <Text style={styles.navUser}>{userNameStored} {getUserMain}</Text>
       </View>
 

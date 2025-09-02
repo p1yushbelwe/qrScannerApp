@@ -55,7 +55,7 @@ const fetchUsers = async (userId) => {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerText}>ICAIISD2025</Text>
+        <Text style={styles.headerText}>qrScanner</Text>
       </View>
 
       {/* Login Card */}
